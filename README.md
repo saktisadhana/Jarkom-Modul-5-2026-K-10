@@ -632,7 +632,7 @@ ping -c 2 192.216.4.150    # ke Misato
 ping -c 2 192.216.4.158    # ke Shigeru
 ping -c 2 192.216.4.146    # ke Fuyutsuki
 ```
-
+> ![verif gendou](image.png)
 ##### `Yui` : cek interface dan link
 
 ```bash
@@ -642,28 +642,28 @@ ping -c 2 192.216.4.110    # ke Rei
 ping -c 2 192.216.4.134    # ke Shinji
 ping -c 2 192.216.4.138    # ke Mari
 ```
-
+> ![verif yui](image-1.png)
 ##### `Rei` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.109    # ke Yui
 ```
-
+> ![verif rei](image-2.png)
 ##### `Shinji` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.133    # ke Yui
 ```
-
+> ![vrif shinji](image-3.png)
 ##### `Mari` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.137    # ke Yui
 ```
-
+> ![verif mari](image-4.png)
 ##### `Hikari` : cek interface dan link
 
 ```bash
@@ -671,14 +671,14 @@ ip -br addr
 ping -c 2 192.216.4.113    # ke Gendou
 ping -c 2 192.216.4.130    # ke Kaworu
 ```
-
+> ![verif hikari](image-5.png)
 ##### `Kaworu` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.129    # ke Hikari
 ```
-
+> ![verif kaworu](image-6.png)
 ##### `Asuka` : cek interface dan link
 
 ```bash
@@ -687,35 +687,35 @@ ping -c 2 192.216.4.165    # ke Gendou
 ping -c 2 192.216.4.122    # ke Kensuke
 ping -c 2 192.216.4.142    # ke Ritsuko
 ```
-
+> ![verif asuka](image-7.png)
 ##### `Kensuke` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.121    # ke Asuka
 ```
-
+> ![verif kensuke](image-8.png)
 ##### `Ritsuko` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.141    # ke Asuka
 ```
-
+> ![verif ritsuko](image-9.png)
 ##### `Kaji` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.169    # ke Gendou
 ```
-
+> ![verif kaji](image-10.png)
 ##### `Misato` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.149    # ke Gendou
 ```
-
+> ![verif misato](image-11.png)
 ##### `Shigeru` : cek interface dan link
 
 ```bash
@@ -723,14 +723,14 @@ ip -br addr
 ping -c 2 192.216.4.157    # ke Gendou
 ping -c 2 192.216.4.162    # ke Makoto
 ```
-
+> ![verif shigeru](image-12.png)
 ##### `Makoto` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.161    # ke Shigeru
 ```
-
+> ![verif makoto](image-13.png)
 ##### `Fuyutsuki` : cek interface dan link
 
 ```bash
@@ -739,21 +739,21 @@ ping -c 2 192.216.4.145    # ke Gendou
 ping -c 2 192.216.4.126    # ke Maya
 ping -c 2 192.216.4.154    # ke Toji
 ```
-
+> ![verif fuyutsuki](image-14.png)
 ##### `Maya` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.125    # ke Fuyutsuki
 ```
-
+> ![verif maya](image-15.png)
 ##### `Toji` : cek interface dan link
 
 ```bash
 ip -br addr
 ping -c 2 192.216.4.153    # ke Fuyutsuki
 ```
-
+> ![verif toji](image-16.png)
 Dalam step ini setiap router menampilkan interface-nya dengan `ip -br addr`, lalu mem-ping ujung lain dari setiap link-nya. Karena setiap link di-ping dari kedua router, kedua ujungnya terbukti tersambung.
 
 ### Soal 3
@@ -1065,7 +1065,7 @@ ping -c 3 192.216.4.74
 ping -c 3 192.216.3.130
 ping -c 3 192.216.2.2
 ```
-
+> ![armisael](image-18.png)
 Ketiga ping harus berhasil. Jalurnya melewati `Shigeru`, `Gendou`, lalu turun ke cabang tujuan.
 
 ### Soal 4
@@ -1112,6 +1112,8 @@ EOF
 chmod +x /root/gendo.sh
 sh /root/gendo.sh
 ```
+> ![perbarui gendou.sh](image-19.png)
+
 
 	iptables -t nat -A POSTROUTING -s $INTERNAL -o eth0 -j MASQUERADE
 
@@ -1131,13 +1133,14 @@ Dalam step ini kami mengisi DNS di setiap node yang akan memasang paket, termasu
 ping -c 3 8.8.8.8
 ping -c 3 deb.debian.org
 ```
-
+> ![armisael2](image-20.png)
+> ![lilith](image-21.png)
 ##### `Gendou` : counter NAT
 
 ```bash
 iptables -t nat -L POSTROUTING -v -n
 ```
-
+> ![gendou4](image-22.png)
 Kolom `pkts` dan `bytes` pada rule `MASQUERADE` harus naik setelah ping di atas.
 
 ### Soal 5
@@ -1226,13 +1229,13 @@ Berfungsi agar balasan DHCP dari `NAT1` tetap masuk. Koneksi baru dari sisi `NAT
 ```bash
 iptables -S
 ```
-
+> ![gendou5](image-23.png)
 ##### `Armisael` : uji internet
 
 ```bash
 ping -c 3 8.8.8.8
 ```
-
+> ![armisael5](image-24.png)
 ### Soal 6
 #### Brief Overview
 
@@ -1603,7 +1606,7 @@ iface eth0 inet static
 ip -br addr
 ping -c 3 192.216.4.65
 ```
-
+> ![unit-01 hasil](image-25.png)
 ### Soal 7
 #### Brief Overview
 
@@ -1632,7 +1635,7 @@ EOF
 chmod +x /root/magi-casper.sh
 bash /root/magi-casper.sh
 ```
-
+> ![magi-casper7](image-26.png)
 Dalam step ini kami menginstal paket hanya kalau `nc.traditional` belum ada, lalu menyalakan listener.
 
 	( while true; do nc.traditional -l -p "$port" >> "/root/nc-$port.log" 2>&1; done ) &
@@ -1661,7 +1664,7 @@ EOF
 chmod +x /root/magi-balthasar.sh
 bash /root/magi-balthasar.sh
 ```
-
+> ![7.2](image-27.png)
 ##### `Magi-Melchior` : listener 5000
 
 ```bash
@@ -1683,7 +1686,7 @@ EOF
 chmod +x /root/magi-melchior.sh
 bash /root/magi-melchior.sh
 ```
-
+> ![7.3](image-28.png)
 ##### `Lilith` : kirim pesan
 
 ```bash
@@ -1692,13 +1695,15 @@ echo "Halo Balthasar 5000 dari Lilith" | nc -w 2 192.216.4.59 5000
 echo "Halo Balthasar 5001 dari Lilith" | nc -w 2 192.216.4.59 5001
 echo "Halo Melchior dari Lilith" | nc -w 2 192.216.4.60 5000
 ```
-
+> ![lilith8](image-29.png)
 ##### Ketiga MAGI : tampilkan pesan
 
 ```bash
 tail -n 5 /root/nc-*.log
 ```
-
+> ![71](image-30.png)
+> ![72](image-31.png)
+> ![73](image-32.png)
 ### Soal 8
 #### Brief Overview
 
@@ -1765,14 +1770,15 @@ nc -w 3 192.216.4.106 80
 nc -w 3 192.216.4.106 8080
 s=$(date +%s); nc -w 5 192.216.4.106 22 < /dev/null; echo "port 22: exit=$? durasi=$(( $(date +%s) - s ))s"
 ```
-
+> ![lilith8](image-33.png)
+> ![lilith8.1](image-34.png)
 Port 22 tidak dilayani, jadi kernel `Tokyo3-Core` langsung membalas dengan TCP reset. Exit code bukan 0 dan durasinya 0 detik, artinya gagal seketika, bukan menggantung sampai timeout.
 
 ### Soal 9
 #### Brief Overview
 
 Menjalankan `break_routing.sh` dari asisten di `Shigeru` tanpa membaca isinya, menemukan semua penyebab `Lilith` tidak mendapat jawaban dari `Armisael`, lalu memperbaikinya.
-
+> ![break](image-35.png)
 #### Step by Step
 
 ##### `Shigeru` : diagnosis
@@ -1816,7 +1822,7 @@ Penyebab yang kami temukan dan penjelasannya:
 ```bash
 ping -c 3 192.216.4.83
 ```
-
+> ![9](image-36.png)
 ### Soal 10
 #### Brief Overview
 
@@ -1865,7 +1871,9 @@ Penyebab yang kami temukan dan alasan Cage terdampak tetapi Intel tidak:
 ```bash
 ping -c 3 8.8.8.8
 ```
-
+> ![10](image-37.png)
+> ![10.1](image-38.png)
+> ![10.2](image-39.png)
 ### Soal 11
 #### Brief Overview
 
